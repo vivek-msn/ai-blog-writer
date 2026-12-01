@@ -3,18 +3,43 @@ from prompts import create_blog_prompt
 
 def main():
 
-    prompt = create_blog_prompt(
-        topic="Artificial Intelligence",
-        keywords="AI, Machine Learning, Automation",
-        tone="Professional",
-        word_count=800
-    )
+    print("\n==== AI BLOG WRITER ====\n")
+
+    # Collect user inputs
+    topic = input("Enter blog topic: ")
+    keyword = input("Enter target keywords: ")
+    tone = input("Enter writing tone: ")
+
+    word_count_input = input("Enter desired word count: ")
 
     try:
-        result = generate_blog_content(prompt)
+        word_count = int(word_count_input)
 
-        print("\n-- Gemini Response ---\n")
-        print(result)
+        if not topic.strip():
+            raise ValueError("Blog topic cannot be empty")
+
+        if word_count < 100 or word_count >3000:
+            raise ValueError("Word count must be between 100 and 3000")
+        
+        # Create dynamic prompt
+        prompt = create_blog_prompt(
+            topic=topic,
+            keywords=keyword,
+            tone=tone,
+            word_count=word_count
+        )
+
+        print("\nGenerating your blog... Please wait.\n")
+
+        # Generate blog using Gemini
+        blog = generate_blog_content(prompt)
+
+        # Display generated blog
+        print("\n-- GENERATED BLOG ---\n")
+        print(blog)
+
+    except ValueError as error:
+        print(f"Input Error: {error}")
 
     except Exception as error:
         print(f"Error: {error}")

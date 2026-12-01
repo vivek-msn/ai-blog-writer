@@ -30,4 +30,7 @@ def generate_blog_content(prompt: str) -> str:
         contents=prompt
     )
 
+    if not response.text:
+        raise ValueError("Gemini returned an empty response")
+
     return response.text
