@@ -1,8 +1,14 @@
 from blog_writer import generate_blog_content
+from prompts import create_blog_prompt
 
 def main():
 
-    prompt = "Explain the benefits of Artificial Intelligence in simple English."
+    prompt = create_blog_prompt(
+        topic="Artificial Intelligence",
+        keywords="AI, Machine Learning, Automation",
+        tone="Professional",
+        word_count=800
+    )
 
     try:
         result = generate_blog_content(prompt)
