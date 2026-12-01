@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 # Load environment variables
 load_dotenv()
@@ -27,7 +28,12 @@ def generate_blog_content(prompt: str) -> str:
 
     response = client.models.generate_content(
         model=MODEL_NAME,
-        contents=prompt
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            temperature=0.7,
+            max_output_tokens=2000,
+            top_p=0.9
+        )
     )
 
     if not response.text:
