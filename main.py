@@ -1,5 +1,7 @@
 from blog_writer import generate_blog_content
 from prompts import create_blog_prompt
+from save_blog import save_blog_to_file
+
 
 def main():
 
@@ -37,6 +39,12 @@ def main():
         # Display generated blog
         print("\n-- GENERATED BLOG ---\n")
         print(blog)
+
+        # Save generated blog
+        file_path = save_blog_to_file(topic, blog)
+
+        print("\n===== BLOG SAVED SUCCESSFULLY =====")
+        print(f"File Location: {file_path}")
 
     except ValueError as error:
         print(f"Input Error: {error}")
