@@ -90,8 +90,14 @@ if generate_button:
 
             st.success("Blog generated successfully!")
 
-        except Exception as error:
-            st.error(f"Something went wrong: {error}")
+        except ValueError as error:
+            st.error(f"Input Error: {error}")
+
+        except RuntimeError as error:
+            st.error(f"AI Generation Error: {error}")
+
+        except Exception:
+            st.error("Unexpected error occurred. Please try again.")
 
 
 # Display generated blog
