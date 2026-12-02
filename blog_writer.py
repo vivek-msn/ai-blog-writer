@@ -26,17 +26,35 @@ def generate_blog_content(prompt: str) -> str:
     if not MODEL_NAME:
         raise ValueError("GEMINI_MODEL is missing in .env file")
 
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.7,
-            max_output_tokens=2000,
-            top_p=0.9
+    # Validate prompt
+    if not prompt or not prompt.strip():
+        raise ValueError("Prompt cannot be empty")
+
+    try:
+        # Initialize Gemini client after validation
+        client = genai.Client(api_key=API_KEY)
+
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=0.7,
+                max_output_tokens=2000,
+                top_p=0.9
+            )
         )
-    )
 
-    if not response.text:
-        raise ValueError("Gemini returned an empty response")
+        # Validate generated response
+        if not response.text or not response.text.strip():
+            raise ValueError("Gemini returned an empty response")
 
-    return response.text
+        return response.text
+
+    except ValueError:
+        raise
+
+    except Exception as error:
+        raise RuntimeError(
+            "Gemini API request failed. Please check your connection, "
+            "API configuration, and try again."
+        ) from error
