@@ -6,40 +6,56 @@ def create_blog_prompt(
 ) -> str:
 
     prompt = f"""
-    You are an experienced professional blog writer.
+    You are an expert SEO content writer.
 
-    Your task is to write a high-quality blog article.
+    Your task is to write a high-quality, SEO-friendly blog article.
 
     Blog Topic: {topic}
-
-    Target Keywords: {keywords}
-
+    Primary and Target Keywords: {keywords}
     Writing Tone: {tone}
-
     Desired Word Count: {word_count}
 
-    Instructions:
+    SEO REQUIREMENTS:
 
-    1. Create an engaging and relevant blog title.
-    2. Write an interesting introduction.
-    3. Divide the blog into meaningful headings.
-    4. Explain concepts clearly with relevant examples.
-    5. Naturally include the target keywords.
-    6. Write a useful conclusion.
-    7. Use simple and readable English.
-    8. Avoid unnecessary repetition.
+    1. Create an engaging SEO-friendly blog title.
+    2. Write a meta description of 150-160 characters.
+    3. Naturally include the primary keyword in the introduction.
+    4. Use relevant secondary keywords naturally.
+    5. Create a logical heading structure using H1, H2 and H3.
+    6. Avoid keyword stuffing.
+    7. Write useful and informative content.
+    8. Include practical examples wherever relevant.
+    9. Add an FAQ section with 4-5 relevant questions.
+    10. Write a meaningful conclusion.
 
-    Output Structure:
+    OUTPUT STRUCTURE:
 
     # Blog Title
+
+    **Meta Description:** Write meta description here.
+
+    **Primary Keyword:** Mention primary keyword.
+
+    **Secondary Keywords:** Mention related keywords.
 
     ## Introduction
 
     ## Main Content
 
+    Use relevant H2 and H3 headings.
+
+    ## Frequently Asked Questions
+
     ## Conclusion
 
-    Generate the complete blog article.
+    IMPORTANT:
+    - Use simple and readable English.
+    - Maintain the requested writing tone.
+    - Avoid unnecessary repetition.
+    - Keep the content useful for readers.
+    - Aim for the requested word count.
+
+    Generate the complete SEO-friendly blog article.
     """
 
     return prompt
