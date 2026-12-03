@@ -1,4 +1,5 @@
 import os
+import time
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -30,31 +31,40 @@ def generate_blog_content(prompt: str) -> str:
     if not prompt or not prompt.strip():
         raise ValueError("Prompt cannot be empty")
 
-    try:
-        # Initialize Gemini client after validation
-        client = genai.Client(api_key=API_KEY)
+    for attempt in range(3):
+        try:
+            # Initialize Gemini client after validation
+            client = genai.Client(api_key=API_KEY)
 
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.7,
-                max_output_tokens=2000,
-                top_p=0.9
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.7,
+                    max_output_tokens=2000,
+                    top_p=0.9
+                )
             )
-        )
+            break
 
-        # Validate generated response
-        if not response.text or not response.text.strip():
-            raise ValueError("Gemini returned an empty response")
+        except Exception as error:
+            if attempt == 2:
+                raise
 
-        return response.text
+            time.sleep(2 ** attempt)
 
-    except ValueError:
-        raise
+            # Validate generated response
+            if not response.text or not response.text.strip():
+                raise ValueError("Gemini returned an empty response")
 
-    except Exception as error:
-        raise RuntimeError(
-            "Gemini API request failed. Please check your connection, "
-            "API configuration, and try again."
-        ) from error
+            return response.text
+
+        except ValueError:
+            raise
+
+        except Exception as error:
+            print(f"Gemini Error: {type(error).__name__}: {error}")
+
+            raise RuntimeError(
+                "Gemini API request failed. Check terminal for details."
+            ) from error
